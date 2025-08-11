@@ -1,0 +1,197 @@
+{
+    "name": "lambda-extension-langium",
+    "displayName": "Lambda Example (Langium)",
+    "description": "An example Langium-based DSL with Sprotty diagrams for lambda expressions",
+    "private": true,
+    "author": {
+        "name": "Lambda Visualization with Sprotty"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com",
+        "directory": "examples/lambda-parser/extension"
+    },
+    "version": "0.6.0",
+    "engines": {
+        "vscode": "^1.46.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "icon": "icon.png",
+    "contributes": {
+        "languages": [
+            {
+                "id": "lambda",
+                "aliases": [
+                    "Lambda",
+                    "lambda"
+                ],
+                "extensions": [
+                    ".lambda"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "lambda",
+                "scopeName": "source.lambda",
+                "path": "./syntaxes/lambda.tmLanguage.json"
+            }
+        ],
+        "customEditors": [
+            {
+                "viewType": "lambda",
+                "displayName": "Lambda Editor",
+                "selector": [
+                    {
+                        "filenamePattern": "*.lambda"
+                    }
+                ],
+                "priority": "option"
+            }
+        ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "lambda-container",
+                    "title": "Lambda",
+                    "icon": "$(symbol-structure)"
+                }
+            ]
+        },
+        "views": {
+            "lambda-container": [
+                {
+                    "id": "lambda",
+                    "type": "webview",
+                    "name": "Lambda Expression"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "lambda.diagram.open",
+                "title": "Open in Diagram",
+                "icon": "$(symbol-structure)",
+                "category": "Lambda Diagram"
+            },
+            {
+                "command": "lambda.diagram.fit",
+                "title": "Fit to Screen",
+                "category": "Lambda Diagram"
+            },
+            {
+                "command": "lambda.diagram.center",
+                "title": "Center selection",
+                "category": "Lambda Diagram"
+            },
+            {
+                "command": "lambda.diagram.delete",
+                "title": "Delete selected element",
+                "category": "Lambda Diagram"
+            },
+            {
+                "command": "lambda.diagram.export",
+                "title": "Export diagram to SVG",
+                "category": "Lambda Diagram"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "lambda.diagram.open",
+                    "when": "editorLangId == 'lambda'"
+                },
+                {
+                    "command": "lambda.diagram.fit",
+                    "when": "lambda-focused"
+                },
+                {
+                    "command": "lambda.diagram.center",
+                    "when": "lambda-focused"
+                },
+                {
+                    "command": "lambda.diagram.delete",
+                    "when": "lambda-focused"
+                },
+                {
+                    "command": "lambda.diagram.export",
+                    "when": "lambda-focused"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "lambda.diagram.open",
+                    "when": "editorLangId == 'lambda'",
+                    "group": "navigation"
+                }
+            ],
+            "editor/title": [
+                {
+                    "command": "lambda.diagram.open",
+                    "when": "editorLangId == 'lambda'",
+                    "group": "navigation"
+                }
+            ],
+            "explorer/context": [
+                {
+                    "command": "lambda.diagram.open",
+                    "when": "resourceExtname == '.lambda'",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "key": "alt+f",
+                "mac": "alt+f",
+                "command": "lambda.diagram.fit",
+                "when": "lambda-focused"
+            },
+            {
+                "key": "alt+c",
+                "mac": "alt+c",
+                "command": "lambda.diagram.center",
+                "when": "lambda-focused"
+            },
+            {
+                "key": "alt+e",
+                "mac": "alt+e",
+                "command": "lambda.diagram.export",
+                "when": "lambda-focused"
+            },
+            {
+                "key": "delete",
+                "mac": "delete",
+                "command": "lambda.diagram.delete",
+                "when": "lambda-focused"
+            }
+        ]
+    },
+    "activationEvents": [
+        "onWebviewPanel:lambda"
+    ],
+    "files": [
+        "lib",
+        "extension",
+        "server",
+        "syntaxes",
+        "webview"
+    ],
+    "main": "./pack/extension/src/lambda-extension.cjs",
+    "devDependencies": {
+        "@types/node": "^14.17.3",
+        "@types/vscode": "1.50.0",
+        "esbuild": "^0.21.2",
+        "sprotty-vscode": "^1.0.0",
+        "vscode-languageclient": "^9.0.1"
+    },
+    "scripts": {
+        "prepare": "yarn run clean && yarn run build",
+        "clean": "shx rm -fr pack",
+        "build": "node esbuild.mjs",
+        "watch": "node esbuild.mjs --watch"
+    }
+}

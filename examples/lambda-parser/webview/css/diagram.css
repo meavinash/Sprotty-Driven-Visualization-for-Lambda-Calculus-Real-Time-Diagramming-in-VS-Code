@@ -1,0 +1,149 @@
+.sprotty {
+    display: flex;
+}
+
+.sprotty-node {
+    fill: var(--vscode-button-background)
+}
+
+.sprotty-node.selected {
+    stroke-width: 2;
+    stroke: var(--vscode-button-secondaryForeground);
+}
+
+.sprotty-label {
+    fill: var(--vscode-button-foreground);
+    stroke-width: 0;
+    font-size: 18px;
+}
+
+.sprotty-button {
+    fill: var(--vscode-editorActiveLineNumber-foreground);
+}
+
+.sprotty-edge .sprotty-label {
+    fill: var(--vscode-editorActiveLineNumber-foreground);
+}
+
+.sprotty-edge {
+    fill: none;
+    stroke: var(--vscode-editorActiveLineNumber-foreground);
+    stroke-width: 2px;
+}
+
+.sprotty-edge-arrow {
+    fill: var(--vscode-editorActiveLineNumber-foreground);
+}
+
+.sprotty-edge>.sprotty-routing-handle {
+    fill: var(--vscode-editor-selectionBackground);
+    stroke: none;
+    z-index: 1000;
+}
+
+.sprotty-edge>.sprotty-routing-handle[data-kind='line'] {
+    opacity: 0.35;
+}
+
+.sprotty-edge>.sprotty-routing-handle.selected {
+    fill: var(--vscode-editor-selectionHighlightBackground);
+}
+
+.sprotty-edge>.sprotty-routing-handle.mouseover {
+    stroke: var(--vscode-editor-symbolHighlightBackground);
+    stroke-width: 1;
+}
+
+.sprotty-edge.mouseover:not(.selected) {
+    stroke-width: 3px;
+}
+
+.sprotty-hidden {
+    width: 0px;
+    height: 0px;
+}
+
+
+.expression-label {
+    cursor: pointer;
+    font-size: 16px;
+    fill: var(--vscode-editor-foreground);
+}
+
+.expression-label:hover {
+    fill: #007acc;
+    /* VSCode blue color */
+    text-decoration: underline;
+    text-decoration-color: #00d9ff;
+    text-decoration-thickness: 2px;
+}
+
+/* Add support for the underline in SVG */
+.expression-label:hover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: #007acc;
+}
+
+foreignObject {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    overflow: scroll;
+}
+
+.reducible {
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 2px 4px;
+    color: #0066ff;
+    position: relative;
+}
+
+.reducible:hover {
+    background-color: rgba(255, 255, 0, 0.4);
+}
+
+
+
+/* In diagram.css or toolbar.css */
+#diagram-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+#toolbar-container {
+    width: 300px;
+    overflow-y: auto;
+    border-right: 1px solid #ccc;
+    margin-right: 30px;
+    /* Optional separator */
+}
+
+#diagram-content {
+    flex: 1;
+    position: relative;
+}
+
+.sprotty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.toolbar {
+    width: 100%;
+    padding: 10px;
+}
+
+.sprotty-graph:focus {
+    outline: none;
+}

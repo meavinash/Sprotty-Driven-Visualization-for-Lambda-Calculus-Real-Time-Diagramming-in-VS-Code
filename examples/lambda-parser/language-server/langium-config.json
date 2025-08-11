@@ -1,0 +1,16 @@
+{
+    "projectName": "Lambda",
+    "languages": [
+        {
+            "id": "lambda",
+            "grammar": "src/lambda.langium",
+            "fileExtensions": [
+                ".sm"
+            ],
+            "textMate": {
+                "out": "../extension/syntaxes/lambda.tmLanguage.json"
+            }
+        }
+    ],
+    "out": "src/generated"
+}

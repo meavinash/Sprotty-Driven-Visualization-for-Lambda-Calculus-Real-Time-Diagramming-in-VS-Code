@@ -1,0 +1,47 @@
+{
+  "name": "lambda",
+  "scopeName": "source.lambda",
+  "fileTypes": [
+    ".lc"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.lambda",
+      "match": "\\b(else|if|in|let|then)\\b"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.lambda",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.lambda"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.lambda"
+            }
+          }
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.lambda"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.lambda"
+        }
+      ]
+    }
+  }
+}

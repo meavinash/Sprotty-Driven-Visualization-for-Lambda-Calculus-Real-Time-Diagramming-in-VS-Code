@@ -1,0 +1,106 @@
+.reducible.hovered::after {
+    content: 'β';
+    /* Default to beta reduction tooltip */
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #007ACC;
+    color: #FFFFFF;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 10;
+    margin-top: 5px;
+}
+
+.reducible.reducible-alpha.hovered::after {
+    content: 'α';
+}
+
+.reducible::after {
+    display: none;
+}
+
+.reducible.hovered::after {
+    display: block;
+}
+
+.reducible {
+    cursor: pointer;
+    color: #007ACC;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 1px solid red;
+}
+
+.reducible-alpha {
+    border-bottom: 1px solid green;
+}
+
+.reducible.hovered {
+    text-decoration: none;
+}
+
+.expandable-expression {
+    padding: 10px 15px;
+    list-style-type: none;
+    color: #D4D4D4;
+    font-size: 18px;
+    margin: 0;
+    border-radius: 6px;
+    background-color: #2D2D2D;
+    white-space: nowrap;
+    position: relative;
+    margin-top: 10px;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.toolbar-select {
+    width: 105px;
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+    padding: 3px;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.expression {
+    width: fit-content;
+}
+
+.expression:last-child::after {
+    content: " ←";
+    color: yellow;
+    position: absolute;
+    right: 13px;
+    bottom: 15px;
+    font-size: 20px;
+    font-weight: bolder;
+}
+
+.toolbar {
+    display: flex;
+    align-items: flex-start;
+    margin-right: 18px;
+}
+
+.toolbar-left {
+    flex: none;
+    margin-right: 10px;
+}
+
+.toolbar-right {
+    flex: 1;
+}
+
+.expandable-expression {
+    margin-top: 38px;
+    list-style-type: none;
+    margin-left: -112px;
+}
